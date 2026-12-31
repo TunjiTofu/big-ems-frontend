@@ -12,7 +12,7 @@ export const metadata: Metadata = { title: "Sign in" };
 
 export default function SignInPage({ searchParams }: PageProps<"/sign-in">) {
   return (
-    <main className="mx-auto flex w-full max-w-[720px] flex-1 flex-col justify-center p-4 sm:p-6">
+    <main className="mx-auto flex w-full max-w-[1040px] flex-1 flex-col justify-center p-4 sm:p-6">
       <div className="flex flex-col gap-5 rounded-lg border bg-card p-4 sm:p-6">
         <div className="flex items-center gap-4">
           <Image src="/big-logo.png" alt="Babcock Investment Group" width={51} height={56} priority />
