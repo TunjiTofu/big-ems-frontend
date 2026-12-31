@@ -7,6 +7,7 @@ import { EmptyState, ErrorState, Skeleton } from "@/components/shared/states";
 import { ApiError } from "@/lib/api/client";
 import { listDemoPeople } from "@/lib/api/session";
 import { signIn } from "@/lib/session/client";
+import { groupDemoPeople } from "./demo-roles";
 
 /** Signs in as a demo person. It exists only while the mock API is on. */
 export function DemoSignIn({ returnTo }: { returnTo: string }) {
@@ -43,26 +44,37 @@ export function DemoSignIn({ returnTo }: { returnTo: string }) {
       ) : people.data.data.length === 0 ? (
         <EmptyState>There are no demo people.</EmptyState>
       ) : (
-        <ul className="grid gap-2 sm:grid-cols-2">
-          {people.data.data.map((person) => (
-            <li key={person.id}>
-              <button
-                type="button"
-                aria-disabled={pendingId !== null}
-                onClick={() => choose(person.id)}
-                className="flex h-full min-h-14 w-full items-center justify-between gap-3 rounded-md border px-3 py-2 text-left hover:border-primary hover:bg-accent focus-visible:outline-2 aria-disabled:opacity-60"
-              >
-                <span className="min-w-0">
-                  <span className="block font-medium">{person.demoRole}</span>
-                  <span className="type-small block text-muted-foreground">
-                    {pendingId === person.id ? "Signing in…" : `${person.name}, ${person.place}`}
-                  </span>
-                </span>
-                <ChevronRightIcon aria-hidden className="size-4 shrink-0 text-muted-foreground" />
-              </button>
-            </li>
+        <div className="grid items-start gap-x-6 gap-y-6 md:grid-cols-2">
+          {groupDemoPeople(people.data.data).map((group, index) => (
+            <section key={group.title} aria-labelledby={`demo-group-${index}`} className="flex flex-col gap-2">
+              <div className="flex flex-wrap items-baseline justify-between gap-x-3">
+                <h2 id={`demo-group-${index}`} className="type-section-title">{group.title}</h2>
+                <p className="type-small text-muted-foreground">{group.note}</p>
+              </div>
+              <ol className="divide-y overflow-hidden rounded-lg border">
+                {group.people.map((person) => (
+                  <li key={person.id}>
+                    <button
+                      type="button"
+                      aria-disabled={pendingId !== null}
+                      onClick={() => choose(person.id)}
+                      className="flex min-h-14 w-full items-center justify-between gap-3 px-3 py-2 text-left -outline-offset-2 hover:bg-accent focus-visible:outline-2 aria-disabled:opacity-60"
+                    >
+                      <span className="min-w-0">
+                        <span className="block font-medium">{person.demoRole}</span>
+                        {person.does && <span className="type-small block">{person.does}</span>}
+                        <span className="type-small block text-muted-foreground">
+                          {pendingId === person.id ? "Signing in…" : `${person.name}, ${person.place}`}
+                        </span>
+                      </span>
+                      <ChevronRightIcon aria-hidden className="size-4 shrink-0 text-muted-foreground" />
+                    </button>
+                  </li>
+                ))}
+              </ol>
+            </section>
           ))}
-        </ul>
+        </div>
       )}
     </div>
   );
