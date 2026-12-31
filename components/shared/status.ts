@@ -1,0 +1,56 @@
+export type StatusTone = "neutral" | "progress" | "your-turn" | "success" | "warning" | "danger";
+
+/** The one map of status to tone and label. Every module uses it. */
+export const STATUSES = {
+  draft: { label: "Draft", tone: "neutral" },
+  awaiting_approval: { label: "Awaiting approval", tone: "progress" },
+  awaiting_signatures: { label: "Awaiting signatures", tone: "progress" },
+  awaiting_room_check: { label: "Awaiting room check", tone: "progress" },
+  returned: { label: "Returned", tone: "warning" },
+  approved: { label: "Approved", tone: "success" },
+  declined: { label: "Declined", tone: "danger" },
+  cancelled: { label: "Cancelled", tone: "neutral" },
+  expired: { label: "Expired", tone: "neutral" },
+  completed: { label: "Completed", tone: "success" },
+  on_leave: { label: "On leave", tone: "progress" },
+  awaiting_resumption: { label: "Awaiting resumption", tone: "progress" },
+  proposed: { label: "Proposed", tone: "progress" },
+  agreed: { label: "Agreed", tone: "success" },
+  change_requested: { label: "Other dates needed", tone: "warning" },
+  being_fulfilled: { label: "Being fulfilled", tone: "progress" },
+  partly_fulfilled: { label: "Partly fulfilled", tone: "progress" },
+  fulfilled: { label: "Fulfilled", tone: "success" },
+  released: { label: "Released", tone: "progress" },
+  retirement_submitted: { label: "Retirement submitted", tone: "progress" },
+  retired: { label: "Retired", tone: "success" },
+  overdue: { label: "Overdue", tone: "danger" },
+  overdue_soon: { label: "Due soon", tone: "warning" },
+  checked_in: { label: "Checked in", tone: "progress" },
+  awaiting_settlement: { label: "Awaiting settlement", tone: "progress" },
+  settled: { label: "Settled", tone: "success" },
+  active: { label: "Active", tone: "success" },
+  in_progress: { label: "In progress", tone: "progress" },
+  open: { label: "Open", tone: "progress" },
+  closed: { label: "Closed", tone: "neutral" },
+  ended: { label: "Employment ended", tone: "neutral" },
+  invited: { label: "Invited", tone: "progress" },
+  blocked: { label: "Blocked", tone: "danger" },
+  none: { label: "No account", tone: "neutral" },
+  current: { label: "In use", tone: "success" },
+  planned: { label: "Starts later", tone: "progress" },
+  waiting: { label: "Waiting for a second Super Admin", tone: "progress" },
+  grant_ended: { label: "Ended", tone: "neutral" },
+  role_retired: { label: "Retired", tone: "neutral" },
+  withdrawn: { label: "Withdrawn", tone: "neutral" },
+} as const satisfies Record<string, { label: string; tone: Exclude<StatusTone, "your-turn"> }>;
+
+export type Status = keyof typeof STATUSES;
+
+export const TONE_CLASSES: Record<StatusTone, string> = {
+  neutral: "bg-neutral text-neutral-foreground",
+  progress: "bg-progress text-progress-foreground",
+  "your-turn": "bg-your-turn text-your-turn-foreground",
+  success: "bg-success text-success-foreground",
+  warning: "bg-warning text-warning-foreground",
+  danger: "bg-danger text-danger-foreground",
+};

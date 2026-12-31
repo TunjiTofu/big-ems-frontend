@@ -1,0 +1,207 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+/* Light mode only. This keeps shadcn/ui's `dark:` classes from ever matching. */
+@custom-variant dark (&:is(.dark *));
+
+/*
+ * Design tokens: docs/UI-GUIDE.md section 4.
+ * This is the only file that may contain hex values.
+ */
+:root {
+  color-scheme: light;
+
+  /* Brand and surfaces */
+  --navy: #002343;
+  --primary: #1a4e9a;
+  --sky: #86ccf0;
+  --amber: #ffab02;
+  --bg: #f6f8fb;
+  --surface: #ffffff;
+  --border: #d5dde6;
+  --input-border: #7b8794;
+  --text: #1f2933;
+  --text-muted: #52606d;
+
+  /* Status tones: text and background pairs, all WCAG AA */
+  --tone-neutral: #3e4c59;
+  --tone-neutral-bg: #eef2f6;
+  --tone-progress: #1a4e9a;
+  --tone-progress-bg: #eaf3fc;
+  --tone-your-turn: var(--navy);
+  --tone-your-turn-bg: var(--amber);
+  --tone-success: #146c43;
+  --tone-success-bg: #e7f5ec;
+  --tone-warning: #8a5300;
+  --tone-warning-bg: #fff4db;
+  --tone-danger: #b42318;
+  --tone-danger-bg: #fdecea;
+
+  /* shadcn/ui theme, mapped from the tokens above */
+  --background: var(--bg);
+  --foreground: var(--text);
+  --card: var(--surface);
+  --card-foreground: var(--text);
+  --popover: var(--surface);
+  --popover-foreground: var(--text);
+  --primary-foreground: var(--surface);
+  --secondary: var(--tone-neutral-bg);
+  --secondary-foreground: var(--navy);
+  --muted: var(--tone-neutral-bg);
+  --muted-foreground: var(--text-muted);
+  --accent: var(--tone-progress-bg);
+  --accent-foreground: var(--navy);
+  --destructive: var(--tone-danger);
+  --input: var(--input-border);
+  --ring: var(--primary);
+  --chart-1: var(--primary);
+  --chart-2: var(--sky);
+  --chart-3: var(--navy);
+  --chart-4: var(--text-muted);
+  --chart-5: var(--tone-success);
+  --sidebar: var(--navy);
+  --sidebar-foreground: var(--surface);
+  --sidebar-primary: var(--sky);
+  --sidebar-primary-foreground: var(--navy);
+  --sidebar-accent: color-mix(in srgb, var(--surface) 12%, var(--navy));
+  --sidebar-accent-foreground: var(--surface);
+  --sidebar-border: color-mix(in srgb, var(--surface) 18%, var(--navy));
+  --sidebar-ring: var(--sky);
+
+  /* 8px on cards; inputs and buttons use radius-md, 6px */
+  --radius: 0.5rem;
+
+  /* Body text: 16/24 on phones, 14/20 from 640px */
+  --body-size: 1rem;
+  --body-leading: 1.5rem;
+}
+
+@media (width >= 40rem) {
+  :root {
+    --body-size: 0.875rem;
+    --body-leading: 1.25rem;
+  }
+}
+
+@theme inline {
+  /* Remove Tailwind's default palette so only the tokens below exist. */
+  --color-*: initial;
+  --color-transparent: transparent;
+  --color-current: currentColor;
+  --color-white: #ffffff;
+  --color-black: #000000;
+
+  --color-navy: var(--navy);
+  --color-sky: var(--sky);
+
+  /* Amber is reachable only through "your turn": it means "waiting on you". */
+  --color-your-turn: var(--tone-your-turn-bg);
+  --color-your-turn-foreground: var(--tone-your-turn);
+
+  --color-neutral: var(--tone-neutral-bg);
+  --color-neutral-foreground: var(--tone-neutral);
+  --color-progress: var(--tone-progress-bg);
+  --color-progress-foreground: var(--tone-progress);
+  --color-success: var(--tone-success-bg);
+  --color-success-foreground: var(--tone-success);
+  --color-warning: var(--tone-warning-bg);
+  --color-warning-foreground: var(--tone-warning);
+  --color-danger: var(--tone-danger-bg);
+  --color-danger-foreground: var(--tone-danger);
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-heading: var(--font-sans);
+
+  --radius-sm: 0.25rem;
+  --radius-md: 0.375rem;
+  --radius-lg: var(--radius);
+  --radius-xl: var(--radius);
+}
+
+/* Type scale: docs/UI-GUIDE.md section 4. Nothing goes below 12px. */
+@utility type-page-title {
+  font-size: 1.5rem;
+  line-height: 2rem;
+  font-weight: 600;
+}
+@utility type-section-title {
+  font-size: 1.125rem;
+  line-height: 1.75rem;
+  font-weight: 600;
+}
+@utility type-body {
+  font-size: var(--body-size);
+  line-height: var(--body-leading);
+}
+@utility type-small {
+  font-size: 0.8125rem;
+  line-height: 1.125rem;
+}
+
+@layer base {
+  progress {
+    @apply appearance-none overflow-hidden rounded-full bg-border [&::-moz-progress-bar]:bg-primary [&::-webkit-progress-bar]:bg-border [&::-webkit-progress-value]:rounded-full [&::-webkit-progress-value]:bg-primary;
+  }
+  * {
+    @apply border-border outline-ring;
+  }
+  html {
+    @apply font-sans;
+  }
+  body {
+    @apply bg-background text-foreground type-body;
+  }
+  h1,
+  h2,
+  h3 {
+    @apply text-navy;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    ::before,
+    ::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+@page {
+  size: A4;
+  margin: 15mm;
+}
